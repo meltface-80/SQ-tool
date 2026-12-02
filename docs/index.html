@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQ-tool — is your music player bit-perfect?</title>
+<meta name="description" content="SQ-tool records exactly what Roon, Mandarin, Lyrion or any other player sends to its output and compares it, sample by sample, with the original file and with each other. Install guide and docs.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="pagehead">
+  <div class="wrap">
+    <span class="spacer"></span>
+    <a class="pill" href="https://github.com/meltface-80/SQ-tool">GitHub</a>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17191c"/><path d="M3 16h4l3-9 5 18 4-14 3 5h7" fill="none" stroke="#c9a45c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="wordmark">SQ-tool</div>
+  <div class="sub">Is your player bit-perfect?</div>
+  <h1>Prove what your music player sends to your DAC, sample by sample</h1>
+  <p class="tag">SQ-tool records exactly what Roon, Mandarin, Lyrion (Squeezelite) or any other player sends to its
+     output, and compares it sample by sample with the original file and with each other. It runs in Docker on the
+     computer your players run on; you use it from a phone or tablet.</p>
+  <div class="badges" translate="no">
+    <span class="badge">v0.1.0</span>
+    <span class="badge plain">Docker</span>
+    <span class="badge plain">Linux · amd64 · arm64</span>
+    <span class="badge plain">MIT</span>
+  </div>
+  <div class="actions">
+    <a class="pill solid" href="install.html">Install</a>
+    <a class="pill" href="using.html">Running a test</a>
+    <a class="pill" href="results.html">Reading the results</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toc-group">
+    <h2>How it works</h2>
+    <div class="flow">
+      <div class="node"><b>Roon · Mandarin · Lyrion</b><span>each plays the same song</span></div>
+      <div class="arrow">→</div>
+      <div class="node mid"><b>Loopback</b><span>a virtual sound card: the player's output</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>SQ-tool</b><span>records every sample, compares, shows it on <code>:3400</code></span></div>
+    </div>
+    <ol class="steps">
+      <li><b>Choose a song</b><span>from your music folder, for example a Qobuz download, or upload it from your phone. SQ-tool reads and analyses the file.</span></li>
+      <li><b>Record the first player</b><span>Press <i>Record Roon</i>, then play the song in Roon to the <strong>Loopback</strong> output. SQ-tool records every sample Roon sends, and stops at the song's last sample.</span></li>
+      <li><b>Record the second player</b><span>the same way, for example Mandarin.</span></li>
+      <li><b>Read the results</b><span>Is each one bit-perfect? Do both send your DAC the same data? Spectrograms, charts, details and the recordings to download.</span></li>
+    </ol>
+  </section>
+  <section class="toc-group">
+    <h2>Get started</h2>
+    <div class="toc">
+      <a class="toc-card key" href="install.html"><span class="em">🐳</span><b>Install</b><span class="d">One <code>docker run</code> command on the computer your players run on; the Loopback card; updating.</span></a>
+      <a class="toc-card" href="players.html"><span class="em">🎛️</span><b>Setting up the players</b><span class="d">Roon, Lyrion (Squeezelite), Mandarin and any other player: playing to the Loopback card.</span></a>
+    </div>
+  </section>
+  <section class="toc-group">
+    <h2>Testing</h2>
+    <div class="toc">
+      <a class="toc-card" href="using.html"><span class="em">⏺️</span><b>Running a test</b><span class="d">Choosing the song, recording each player, where a recording stops, and recording a USB DAC itself.</span></a>
+      <a class="toc-card" href="results.html"><span class="em">📊</span><b>Reading the results</b><span class="d">The verdicts, the numbers, the spectrograms, charts, details and downloads.</span></a>
+      <a class="toc-card" href="fair.html"><span class="em">⚖️</span><b>A fair comparison</b><span class="d">What it can and cannot tell you, and how to compare two players fairly.</span></a>
+    </div>
+  </section>
+  <section class="toc-group">
+    <h2>Help</h2>
+    <div class="toc">
+      <a class="toc-card" href="troubleshooting.html"><span class="em">🛟</span><b>Troubleshooting</b><span class="d">No Loopback card, Roon doesn't list it, the recording never starts, no music folder.</span></a>
+      <a class="toc-card" href="command-line.html"><span class="em">⌨️</span><b>Command line and tests</b><span class="d">The same code without Docker, and the test suite.</span></a>
+    </div>
+  </section>
+  <section class="toc-group">
+    <div class="note"><b>Using Mandarin?</b> Mandarin has SQ-tool built in (<i>Settings → SQ-tool</i>), recording its
+       own zones directly. See <a href="https://meltface-80.github.io/Mandarin/sq-tool.html">SQ-tool in Mandarin's docs</a>.
+       This site is about SQ-tool on its own, for testing any player against any other.</div>
+  </section>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

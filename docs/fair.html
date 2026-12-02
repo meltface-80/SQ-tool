@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A fair comparison · SQ-tool</title>
+<meta name="description" content="What SQ-tool can and cannot tell you, and how to compare two players fairly.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>A fair comparison</h1>
+  <p class="lead">SQ-tool shows exactly which numbers a player hands to its output. Here is what that proves, and how to make the comparison fair.</p>
+
+  <h2>What it can and cannot tell you</h2>
+  <ul class="plain">
+    <li>The Loopback card receives exactly the samples a player sends to an ALSA output. If the Loopback zone has the
+        same settings as your DAC's zone, those are the samples your DAC gets.</li>
+    <li>A player may package the same samples differently for different devices: 16-bit samples in 32-bit words, say,
+        or packed 24-bit. SQ-tool compares the sample values, so the same values in another container count as
+        identical. The <i>Details</i> table shows each format.</li>
+    <li>It cannot measure what happens electrically: jitter, noise on the USB cable or ground, or the DAC's own
+        behaviour.</li>
+  </ul>
+  <div class="note">If both players send identical data, your DAC converts the same numbers from both. Any audible
+     difference then comes from somewhere else: electrical or system-load effects, or the listening test itself.
+     Level-matched blind listening is the way to check that. Even a few tenths of a dB of level difference can make
+     one player sound “better” in a sighted comparison.</div>
+
+  <h2>Getting a fair comparison</h2>
+  <ul class="plain">
+    <li>Play the same file in both players, from the beginning.</li>
+    <li>Record the same player twice. The two recordings should be identical, which shows the measurement itself is
+        consistent.</li>
+    <li>Roon may still be playing its next track when you record Mandarin. SQ-tool leaves that stream alone, playing or
+        paused, and records Mandarin.</li>
+    <li>Recording starts a moment after the player starts. Most songs begin with digital silence, so nothing is lost.
+        If a song starts with sound right away, its first few milliseconds may be missing. The verdict then says so,
+        and everything recorded is still compared.</li>
+  </ul>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a><a class="pill" href="troubleshooting.html">Next: Troubleshooting →</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

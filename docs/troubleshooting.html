@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · SQ-tool</title>
+<meta name="description" content="Fixes for SQ-tool&#x27;s common problems.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Troubleshooting</h1>
+  <p class="lead">The start page says what is wrong, and usually what to do. These are the usual causes.</p>
+  <div class="info-cards">
+<div class="info-card"><span class="sym">On the page</span><h3>“The Loopback sound card is not loaded”</h3><p>Press <b>Load the Loopback driver now</b>. If there is no button, add <code>-v /lib/modules:/lib/modules:ro</code> and <code>--privileged</code> to the run command, or run <code>sudo modprobe snd-aloop</code> on the server. Then restart Roon Server.</p></div>
+<div class="info-card"><span class="sym">Loading it fails</span><h3>“Module snd-aloop not found”</h3><p>On Ubuntu the driver is in a separate package. Install it on the server with <code>sudo apt install linux-modules-extra-$(uname -r)</code>, then load it again.</p></div>
+<div class="info-card"><span class="sym">In Roon</span><h3>Roon doesn't list Loopback</h3><p>Restart Roon Server after the Loopback card appears.</p></div>
+<div class="info-card"><span class="sym">While recording</span><h3>The recording never starts</h3><p>The player isn't playing to the Loopback card. The start page shows what is playing on it right now. Check that the player's output is the Loopback card, <code>hw:N,0</code> with the card number the page shows.</p></div>
+<div class="info-card"><span class="sym">Choosing a song</span><h3>“Your music folder is not connected”</h3><p>Add <code>-v /path/to/your/music:/music:ro</code> to the run command, or upload the song from your phone or tablet instead.</p></div>
+<div class="info-card"><span class="sym">On the page</span><h3>“The sound cards are hidden from this container”</h3><p>Add <code>--privileged</code> to the run command.</p></div>
+<div class="info-card"><span class="sym">In the details</span><h3>The sending program isn't shown</h3><p>Add <code>--pid=host</code> to the run command.</p></div>
+<div class="info-card"><span class="sym">Recording a USB DAC</span><h3>“Recording the USB DAC needs the usbmon driver”</h3><p>Run <code>sudo modprobe usbmon</code> on the server. If it says there is no permission, start the container with <code>--privileged</code>.</p></div>
+  </div>
+  <p style="margin-top:18px">Adding an option means removing the container and running it again: <code>docker rm -f sq-tool</code>, then the <a href="install.html">run command</a> with the option added. Your tests are kept.</p>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a><a class="pill" href="command-line.html">Next: Command line and tests →</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

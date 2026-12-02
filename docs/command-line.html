@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line and tests · SQ-tool</title>
+<meta name="description" content="Run SQ-tool without Docker, and run its tests.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Command line and tests</h1>
+  <p class="lead">The same code runs without Docker, from a checkout of the repository.</p>
+
+  <h2>Without Docker</h2>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>sudo apt install python3-numpy alsa-utils flac   # Debian/Ubuntu; Python 3.8+
+git clone https://github.com/meltface-80/SQ-tool.git
+cd SQ-tool
+sudo modprobe snd-aloop</pre></div>
+  <div class="tablewrap"><table class="plain">
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>./sq-tool serve --music ~/Music</code></td><td>The web interface on port 3400, as in Docker. Tests are kept in <code>./sq-data</code> (<code>--data</code> to change it).</td></tr>
+    <tr><td><code>./sq-tool status</code></td><td>The sound cards, and what they are being sent right now.</td></tr>
+    <tr><td><code>./sq-tool capture roon.wav</code></td><td>Waits for a player on the Loopback card and records it until it stops.</td></tr>
+    <tr><td><code>sudo ./sq-tool capture --usb roon.wav</code></td><td>Records what a USB DAC receives, with usbmon (needs root).</td></tr>
+    <tr><td><code>./sq-tool compare song.flac roon.wav mandarin.wav</code></td><td>Compares each recording with the song, and the recordings with each other. Exit status 0 if all are identical, 1 if anything differs.</td></tr>
+    <tr><td><code>./sq-tool analyze roon.wav</code></td><td>Describes a recording or file: format, bits in use, peak, loudness, fingerprint.</td></tr>
+    <tr><td><code>./sq-tool gen</code></td><td>Writes test tracks (WAV) to play through a player.</td></tr>
+  </table></div>
+  <p><code>./sq-tool --help</code>, and <code>--help</code> after any command, lists every option. Recording needs
+     permission to use the sound cards: run it as a member of the <code>audio</code> group, or with
+     <code>sudo</code>.</p>
+
+  <h2>Tests</h2>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>pip install numpy
+python3 -m unittest discover -s tests</pre></div>
+  <p>The tests need no audio hardware. They simulate the Loopback card (<code>/proc/asound</code> and
+     <code>arecord</code>), players that play a song to it, and a USB DAC's packets as usbmon delivers them. They cover
+     recording, comparisons against known changes (gain, dither, truncation, EQ, crossfeed, channel swaps, dropouts,
+     repeats, resampling), the spectrograms, and the whole web API.</p>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
