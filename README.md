@@ -4,6 +4,8 @@
 Lyrion (Squeezelite) or any other player sends to its output, and compares it
 sample by sample with the original file and with each other.**
 
+**Website and guide: [meltface-80.github.io/SQ-tool](https://meltface-80.github.io/SQ-tool/)**
+
 It runs in Docker on the computer your players run on. You use it from a phone
 or tablet at `http://<server>:3400`:
 
@@ -31,10 +33,16 @@ song.flac ──► Roon ──────┐
 song.flac ──► Mandarin ──┘
 ```
 
+**Using Mandarin?** Mandarin has SQ-tool built in (*Settings → SQ-tool*),
+recording its own zones directly: see
+[SQ-tool in Mandarin's docs](https://meltface-80.github.io/Mandarin/sq-tool.html).
+This repository is SQ-tool on its own, for testing any player against any other.
+
 ## Install
 
-You need the Linux computer that runs Roon Server and Mandarin, with Docker,
-and your music folder on it. Run:
+You need the Linux computer that runs your players (Roon Server, Mandarin,
+Lyrion), with Docker, and your music folder on it. The image is built for
+`amd64` and `arm64`, so a 64-bit Raspberry Pi works too. Run:
 
 ```sh
 docker run -d --name sq-tool --restart unless-stopped \
@@ -86,10 +94,9 @@ Your tests stay in the `sq-tool-data` volume.
 * `:latest` comes from the `main` branch.
 * Each other branch gets its own tag, named after the branch with `/` turned
   into `-`.
+* A release tagged `v1.2.3` is also published as `:1.2.3`.
 
-If `docker pull` asks you to log in, the package isn't public yet. Make it
-public once: on GitHub, go to *Your profile → Packages → sq-tool → Package
-settings → Change visibility → Public*. Or build the image yourself:
+To build the image yourself instead:
 
 ```sh
 docker build -t sq-tool https://github.com/meltface-80/SQ-tool.git#main
@@ -162,8 +169,8 @@ on a test. To compare, say, Roon against Lyrion, name the second player
     the next track, say), the recording ends a quarter of a second after where
     the song should end.
   * It also stops when Roon closes the output, or after 5 seconds of digital
-    silence. The silence time can be changed in Settings; if the song itself
-    has a longer silent passage, SQ-tool waits longer.
+    silence. The silence time can be changed in Settings (0 turns it off); if
+    the song itself has a longer silent passage, SQ-tool waits longer.
   * You can also press **Stop now**.
 * Press **Record Mandarin** and do the same.
 * **Results** appear as soon as each recording is analysed: one card for each
@@ -176,8 +183,9 @@ on a test. To compare, say, Roon against Lyrion, name the second player
 ### The spectrograms
 
 There is one picture per recording, all lined up on the song's timeline and on
-one colour scale, from black (the lowest level, −150 dB by default) to pale
-yellow (0 dB, full scale).
+one colour scale, from black (the lowest level shown) to pale yellow (0 dB,
+full scale). The lowest level is −150 dB by default for what each one sent,
+and −180 dB for the differences.
 
 * **What each one sent** shows the file, Roon and Mandarin. If they are
   identical, the pictures are identical.
@@ -194,7 +202,8 @@ yellow (0 dB, full scale).
   the whole song.
 * **Tap** (or hover with a mouse) to read the time and frequency.
 * **Log / Linear** sets the frequency scale, and the menu sets the lowest level
-  shown. Lower it (−180 or −210 dB) to see dither at 24 bits.
+  shown, from −100 to −210 dB. Lower it (−180 or −210 dB) to see dither at 24
+  bits.
 * Each column of pixels covers its whole stretch of time: SQ-tool analyses
   every part of it and shows the loudest value, so a short click can't fall
   between pixels.
@@ -211,7 +220,9 @@ yellow (0 dB, full scale).
 | **ALTERED** | Most of the stream matches the file; some parts differ. |
 | **NOT BIT-PERFECT** | The samples differ throughout. SQ-tool says how: a level change, dither, rounding, EQ, channel changes. |
 | **RESAMPLED** | The player sent a different sample rate from the file's. |
-| **SAME DATA / DIFFERENT DATA** | Roon against Mandarin: whether your DAC would convert exactly the same numbers from both. |
+| **CHANNELS DIFFER** | The player sent a different number of channels. |
+| **SONG NOT FOUND** | The song can't be found in the recording: the player probably played another file. |
+| **SAME DATA / DIFFERENT DATA** | Roon against Mandarin: whether your DAC would convert exactly the same numbers from both (**DIFFERENT RATES** when they sent different sample rates). |
 
 For a player that is not bit-perfect, the numbers mean:
 
@@ -282,6 +293,11 @@ The players then play to the DAC as usual.
   to the run command, or upload the song from your phone or tablet instead.
 * **"The sound cards are hidden from this container"**: add `--privileged`.
 * **The sending program isn't shown**: add `--pid=host`.
+* **"Recording the USB DAC needs the usbmon driver"**: run
+  `sudo modprobe usbmon` on the server.
+
+Adding an option means removing the container (`docker rm -f sq-tool`) and
+running the command again with it. Your tests are kept.
 
 ## Security
 
@@ -294,13 +310,20 @@ The same code runs without Docker:
 
 ```sh
 sudo apt install python3-numpy alsa-utils flac   # Debian/Ubuntu; Python 3.8+
+git clone https://github.com/meltface-80/SQ-tool.git && cd SQ-tool
 sudo modprobe snd-aloop
-./sq-tool serve --music ~/Music                  # the web interface, as in Docker
+./sq-tool serve --music ~/Music                  # the web interface, as in Docker; tests go in ./sq-data
 ./sq-tool status                                 # sound cards and what they are being sent
 ./sq-tool capture roon.wav                       # record a player on the loopback card
+sudo ./sq-tool capture --usb roon.wav            # record what a USB DAC receives (usbmon)
 ./sq-tool compare song.flac roon.wav mandarin.wav
 ./sq-tool analyze roon.wav
+./sq-tool gen                                    # write test tracks (WAV) to play
 ```
+
+`compare` exits with 0 if everything is identical and 1 if anything differs.
+Recording needs access to the sound cards: run it as a member of the `audio`
+group, or with `sudo`. `./sq-tool --help` lists every command and option.
 
 ## Tests
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the results · SQ-tool</title>
+<meta name="description" content="SQ-tool&#x27;s verdicts, numbers, spectrograms, charts, details and downloads.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Reading the results</h1>
+  <p class="lead">Each player is compared with the file, and the two players with each other. The screenshots show a 24-bit/96 kHz demo song played twice: once bit-perfect, and once with the player's volume at −0.5 dB.</p>
+
+  <div class="split">
+    <div>
+      <h2>The verdicts</h2>
+      <div class="tablewrap"><table class="verdicts">
+        <tr><th>Verdict</th><th>Meaning</th></tr>
+        <tr><td><span class="verdict ok">BIT-PERFECT</span></td><td>Every sample the player sent equals the sample in the file. Silence before and after the song is allowed, and so is a bigger container: 16-bit samples sent as 32-bit words keep their values.</td></tr>
+        <tr><td><span class="verdict ok">BIT-PERFECT</span><br>part of the song missing</td><td>Every recorded sample matches, but part of the song isn't in the recording, for example because playback was stopped early.</td></tr>
+        <tr><td><span class="verdict warn">DROPOUTS</span></td><td>The samples are unchanged, but the stream has gaps or jumps: silence inserted (an underrun), samples lost, or audio repeated.</td></tr>
+        <tr><td><span class="verdict warn">ALTERED</span></td><td>Most of the stream matches the file; some parts differ.</td></tr>
+        <tr><td><span class="verdict bad">NOT BIT-PERFECT</span></td><td>The samples differ throughout. SQ-tool says how: a level change, dither, rounding, EQ, channel changes.</td></tr>
+        <tr><td><span class="verdict bad">RESAMPLED</span></td><td>The player sent a different sample rate from the file's.</td></tr>
+        <tr><td><span class="verdict bad">CHANNELS DIFFER</span></td><td>The player sent a different number of channels.</td></tr>
+        <tr><td><span class="verdict bad">SONG NOT FOUND</span></td><td>The song can't be found in the recording: the player probably played another file.</td></tr>
+        <tr><td><span class="verdict ok">SAME DATA</span> / <span class="verdict bad">DIFFERENT DATA</span></td><td>The two players against each other: whether your DAC would convert exactly the same numbers from both (<i>DIFFERENT RATES</i> when they sent different sample rates).</td></tr>
+      </table></div>
+    </div>
+    <figure class="shot"><img src="img/sq-tool-results.jpg" alt="Results: BIT-PERFECT, NOT BIT-PERFECT, DIFFERENT DATA" loading="lazy" decoding="async"><figcaption><b>Results</b>: one card per player against the file, and one for the two against each other.</figcaption></figure>
+  </div>
+
+  <h3 class="sub">The numbers, for a player that is not bit-perfect</h3>
+  <ul class="plain">
+    <li><b>level</b>: the volume difference, for example −0.50 dB.</li>
+    <li><b>what remains after matching the level</b>: how far below the music the rest of the difference lies, and its
+        level in dBFS rms. It is typically one of these:
+      <ul class="plain">
+        <li>dither: about −144 dBFS at 24 bits, or −96 dBFS at 16 bits;</li>
+        <li>plain rounding: about −149 dBFS at 24 bits, or −101 dBFS at 16 bits;</li>
+        <li>or, if higher, a sign of heavier processing.</li>
+      </ul></li>
+  </ul>
+  <p>In the screenshot, the −0.5 dB volume leaves −144.5 dBFS rms after matching the level: the player's own dither at
+     24 bits.</p>
+
+  <h2>The spectrograms</h2>
+  <p>There is one picture per recording, all lined up on the song's timeline and on one colour scale, from black (the
+     lowest level shown) to pale yellow (0 dB, full scale).</p>
+  <ul class="plain">
+    <li><b>What each one sent</b> shows the file and each player's recording, down to −150 dB by default. If they are
+        identical, the pictures are identical.</li>
+    <li><b>Differences</b> shows what is left when one recording is subtracted from the other, sample by sample: each
+        player − file, and one player − the other, down to −180 dB by default. <b>Black means the samples are
+        identical.</b>
+      <ul class="plain"><li><b>Match levels first</b> removes a plain volume difference before subtracting. It shows
+        what else changed, such as dither or EQ.</li></ul></li>
+    <li><b>Red lines</b> mark dropouts: gaps or jumps in a player's stream. The pictures and the difference files skip
+        over a dropout to keep everything lined up with the song, so a dropout shows as a red line rather than as a
+        difference.</li>
+    <li><b>Drag</b> across the pictures to zoom into that part of the song, down to a few hundredths of a second. Use the
+        buttons to zoom out, move, or go back to the whole song. <b>Tap</b> (or hover with a mouse) to read the time
+        and frequency.</li>
+    <li><b>Log / Linear</b> sets the frequency scale, and the menu sets the lowest level shown, from −100 to −210 dB.
+        Lower it to −180 or −210 dB to see dither at 24 bits.</li>
+    <li>Each column of pixels covers its whole stretch of time: SQ-tool analyses every part of it and shows the loudest
+        value, so a short click can't fall between pixels. Some differences are far below the colour scale, such as one
+        sample off by its last bit: the verdict and the timeline under it still catch them.</li>
+  </ul>
+  <div class="shots">
+    <figure class="shot"><img src="img/sq-tool-spec.jpg" alt="Spectrograms of what each one sent" loading="lazy" decoding="async"><figcaption><b>What each one sent</b>: the file and both recordings, on one colour scale.</figcaption></figure>
+    <figure class="shot"><img src="img/sq-tool-spec-diff.jpg" alt="Difference spectrograms" loading="lazy" decoding="async"><figcaption><b>Differences</b>: the bit-perfect recording minus the file is black throughout; the −0.5 dB one leaves the music itself, 0.5 dB's worth.</figcaption></figure>
+    <figure class="shot"><img src="img/sq-tool-charts.jpg" alt="Charts" loading="lazy" decoding="async"><figcaption><b>Charts</b>: the average spectrum and the level over time, all lined up, then what remains after matching levels.</figcaption></figure>
+  </div>
+
+  <h2>Charts, details and downloads</h2>
+  <ul class="plain">
+    <li><b>Charts</b>: the spectrum, the level over time, what remains after matching levels, a sample-by-sample
+        close-up of the waveforms, and bit usage.</li>
+    <li><b>Details</b> of each, side by side: format, bits in use, peak, loudness, a fingerprint of the sample data
+        (the same fingerprint means the same samples), the program that sent it, the player's buffer sizes, and CPU
+        load while recording. Anything that differs from the file is highlighted.</li>
+    <li><b>Downloads</b>: the song, each recording, and the differences as WAV files.</li>
+  </ul>
+  <div class="shots wide">
+    <figure class="shot"><img src="img/sq-tool-details.jpg" alt="The Details table" loading="lazy" decoding="async"><figcaption><b>Details</b>: the bit-perfect recording has the file's fingerprint, sent as 32-bit words with 24 bits in use; the −0.5 dB one is quieter and has its own fingerprint.</figcaption></figure>
+  </div>
+  <div class="shots">
+    <figure class="shot"><img src="img/sq-tool-downloads.jpg" alt="Downloads" loading="lazy" decoding="async"><figcaption><b>Downloads</b>: the recordings and the differences, as WAV.</figcaption></figure>
+  </div>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a><a class="pill" href="fair.html">Next: A fair comparison →</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

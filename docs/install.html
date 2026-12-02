@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · SQ-tool</title>
+<meta name="description" content="Install SQ-tool with Docker on the Linux computer your players run on.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Install</h1>
+  <p class="lead">SQ-tool runs in Docker on the Linux computer your players run on (Roon Server, Mandarin, Lyrion), with your music folder on it. The image is built for <code>amd64</code> and <code>arm64</code>, so a 64-bit Raspberry Pi works too.</p>
+
+  <h2>Run it</h2>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>docker run -d --name sq-tool --restart unless-stopped \
+  --privileged --pid=host \
+  -v /dev/snd:/dev/snd \
+  -v /lib/modules:/lib/modules:ro \
+  -v /path/to/your/music:/music:ro \
+  -v sq-tool-data:/data \
+  -p 3400:3400 \
+  ghcr.io/meltface-80/sq-tool:latest</pre></div>
+  <p>Replace <code>/path/to/your/music</code> with your music folder, the one your players play from. Then open
+     <code>http://&lt;server-address&gt;:3400</code> on your phone or tablet, for example
+     <code>http://192.168.1.20:3400</code>.</p>
+
+  <h2>What the options do</h2>
+  <div class="tablewrap"><table class="plain">
+    <tr><th>Option</th><th>Why</th></tr>
+    <tr><td><code>--privileged</code></td><td>lets SQ-tool see the sound cards (<code>/proc/asound</code>) and load the Loopback driver</td></tr>
+    <tr><td><code>--pid=host</code></td><td>shows which program sent the audio (RAATServer, mandarin, squeezelite …)</td></tr>
+    <tr><td><code>-v /dev/snd:/dev/snd</code></td><td>the sound devices, including the Loopback card once it is loaded</td></tr>
+    <tr><td><code>-v /lib/modules:/lib/modules:ro</code></td><td>your kernel's drivers, so SQ-tool can load the Loopback driver (<code>snd-aloop</code>) itself</td></tr>
+    <tr><td><code>-v /path/to/your/music:/music:ro</code></td><td>your music, read-only, to choose the song from</td></tr>
+    <tr><td><code>-v sq-tool-data:/data</code></td><td>keeps your tests when the container is updated</td></tr>
+    <tr><td><code>-p 3400:3400</code></td><td>the web page</td></tr>
+  </table></div>
+
+  <h2 id="loopback">The Loopback card</h2>
+  <p>The Loopback card is a virtual sound card built into Linux (the <code>snd-aloop</code> driver). A player plays to
+     it like to any DAC, and SQ-tool records exactly the samples it receives. SQ-tool loads it when it starts, and
+     there is a button for it on the page. The first time it appears, <b>restart Roon Server</b> (and any other
+     player) so it lists the new output.</p>
+  <p>To load it at every boot, before your players start:</p>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>echo snd-aloop | sudo tee /etc/modules-load.d/snd-aloop.conf</pre></div>
+  <div class="note"><b>Ubuntu:</b> if loading it fails with <i>Module snd-aloop not found</i>, the driver is in a
+     separate package. Install it with <code>sudo apt install linux-modules-extra-$(uname -r)</code>.</div>
+
+  <h2>Updating</h2>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>docker pull ghcr.io/meltface-80/sq-tool:latest
+docker rm -f sq-tool
+# then run the docker run command again</pre></div>
+  <p>Your tests stay in the <code>sq-tool-data</code> volume.</p>
+
+  <h2>The image</h2>
+  <p>GitHub builds it on every push, after the tests pass, and publishes it at
+     <code>ghcr.io/meltface-80/sq-tool</code>:</p>
+  <ul class="plain">
+    <li><code>:latest</code> comes from the <code>main</code> branch;</li>
+    <li>each other branch gets its own tag, named after the branch with <code>/</code> turned into <code>-</code>, to try it before it is merged;</li>
+    <li>a release tagged <code>v1.2.3</code> is also published as <code>:1.2.3</code>.</li>
+  </ul>
+  <p>To build the image yourself instead:</p>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>docker build -t sq-tool https://github.com/meltface-80/SQ-tool.git#main</pre></div>
+  <p>Then use <code>sq-tool</code> instead of <code>ghcr.io/meltface-80/sq-tool:latest</code> in the run command.</p>
+
+  <h2>Security</h2>
+  <p>The web page has no login, so keep port 3400 on your home network. SQ-tool only reads your music folder.</p>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a><a class="pill" href="players.html">Next: Setting up the players →</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

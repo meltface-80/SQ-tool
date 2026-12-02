@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up the players · SQ-tool</title>
+<meta name="description" content="Play Roon, Lyrion (Squeezelite), Mandarin or any other player to the Loopback card for SQ-tool to record.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Setting up the players</h1>
+  <p class="lead">Each player plays to the <b>Loopback</b> output, the same way it would play to your DAC. Give it the same settings as your DAC's zone, so the test shows what your DAC gets. The <b>?</b> button in SQ-tool shows these steps too, with the Loopback card's number.</p>
+
+  <div class="split">
+    <div>
+      <h2>Roon</h2>
+      <ol class="plain">
+        <li>Open <b>Settings → Audio</b>. Under your Roon Server, find <b>Loopback</b> and press <b>Enable</b>. If it's
+            listed twice, either one works. Name the zone, for example “SQ-tool”.</li>
+        <li>In that zone's <b>Device Setup</b>, use the same settings as your DAC's zone. For a pure bit-perfect check:
+          <ul class="plain">
+            <li>set <i>Volume control</i> to <b>Fixed volume</b>;</li>
+            <li>turn off everything in the zone's <i>DSP Engine</i>: volume leveling, headroom management, sample rate
+                conversion, EQ, crossfeed, convolution.</li>
+          </ul></li>
+        <li>When testing, play the song to that zone.</li>
+      </ol>
+      <div class="note"><b>Loopback not listed?</b> Load the Loopback card (SQ-tool's page has a button for it), then
+         restart Roon Server.</div>
+    </div>
+    <figure class="shot"><img src="img/sq-tool-help.jpg" alt="SQ-tool&#x27;s help: setting up the players" loading="lazy" decoding="async"><figcaption><b>?</b> in SQ-tool: how to set up each player, with the Loopback card to play to.</figcaption></figure>
+  </div>
+
+  <h2>Lyrion Music Server</h2>
+  <p>Lyrion plays through a player, usually Squeezelite. Run a second Squeezelite on the server that plays to the
+     Loopback card:</p>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>squeezelite -n SQ-tool -m 02:00:00:00:00:01 -o hw:CARD=Loopback,DEV=0 -s 127.0.0.1</pre></div>
+  <p><code>-n</code> is the name it gets in Lyrion, <code>-m</code> a MAC address no other player uses,
+     <code>-o</code> the Loopback output, and <code>-s</code> the Lyrion server (<code>127.0.0.1</code> when it runs on
+     the same computer).</p>
+  <ol class="plain">
+    <li>In Lyrion, give the “SQ-tool” player the same settings as your DAC's player.</li>
+    <li>For a pure bit-perfect check, set these in the player's <i>Audio</i> settings:
+      <ul class="plain">
+        <li><i>Volume Control</i>: output level fixed at 100%;</li>
+        <li><i>Replay Gain</i>: off;</li>
+        <li><i>Crossfade</i>: no fade;</li>
+        <li><i>Bitrate Limiting</i>: no limit.</li>
+      </ul></li>
+    <li>Play the song to that player.</li>
+  </ol>
+  <p>Squeezelite keeps its output open, sending silence, while the player is on. SQ-tool waits for the music and
+     times the song from there.</p>
+
+  <h2>Mandarin, or any other player</h2>
+  <p>Choose the output device <b>Loopback</b> (<code>hw:Loopback,0</code>, or <code>hw:N,0</code> with the card number
+     SQ-tool's page shows), the same way you would choose your DAC.</p>
+
+  <h2>The players' names</h2>
+  <p>Each test compares two players, called Roon and Mandarin to begin with. Their names are set in <b>Settings</b>
+     (for new tests), or with <b>⋯</b> on a test. To compare, say, Roon against Lyrion, name the second player
+     “Lyrion”. You can also compare a player with itself: the same player before and after a change of setting.</p>
+  <div class="shots">
+    <figure class="shot"><img src="img/sq-tool-settings.jpg" alt="SQ-tool&#x27;s Settings" loading="lazy" decoding="async"><figcaption><b>Settings</b>: the two players' names, what to record from, and how long a silence ends a recording.</figcaption></figure>
+  </div>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a><a class="pill" href="using.html">Next: Running a test →</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

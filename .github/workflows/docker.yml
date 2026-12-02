@@ -16,10 +16,17 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # The oldest Python SQ-tool supports and a current one. ubuntu-latest (26.04)
+    # has no Python 3.8 any more, so that one runs on 24.04.
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.8", "3.12"]
+        include:
+          - python: "3.8"
+            os: ubuntu-24.04
+          - python: "3.12"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

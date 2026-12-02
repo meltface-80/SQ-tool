@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running a test · SQ-tool</title>
+<meta name="description" content="Choose a song, record two players, and see where each recording stops.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="wrap">
+    <a class="back" href="index.html">← Contents</a>
+    <a class="brand" href="index.html"><img src="icon.svg" alt=""><span>SQ-tool</span></a>
+    <span class="spacer"></span>
+    <a class="pill solid" href="install.html">Install</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <h1>Running a test</h1>
+  <p class="lead">A test is one song, played by two players. SQ-tool records each one and compares them with the file and with each other.</p>
+
+  <div class="shots">
+    <figure class="shot"><img src="img/sq-tool-home.jpg" alt="SQ-tool&#x27;s start page" loading="lazy" decoding="async"><figcaption><b>The start page</b>: what is playing on the Loopback card right now, <b>Start a new test</b>, and earlier tests with their verdicts.</figcaption></figure>
+    <figure class="shot"><img src="img/sq-tool-choose.jpg" alt="Choosing the song" loading="lazy" decoding="async"><figcaption><b>Choose the song</b>: browse or search your music folder, or upload the file from your phone or tablet.</figcaption></figure>
+    <figure class="shot"><img src="img/sq-tool-steps.jpg" alt="A test&#x27;s recordings" loading="lazy" decoding="async"><figcaption><b>The steps</b> of a test: the song, then each player's recording, with its format and the program that sent it.</figcaption></figure>
+  </div>
+
+  <h2>Step by step</h2>
+  <ol class="plain">
+    <li><b>Start a new test</b> and pick the song: browse your music folder, search it, or upload the file from your
+        phone or tablet. SQ-tool reads FLAC, WAV and AIFF files.</li>
+    <li>Press <b>Record Roon</b>. SQ-tool waits for playback on the Loopback card. Then play the song in Roon, from
+        the beginning. Recording starts when Roon starts sending audio.</li>
+    <li>Recording stops by itself at the song's last sample (see below). You can also press <b>Stop now</b>.</li>
+    <li>Press <b>Record Mandarin</b> and do the same.</li>
+    <li><b>Results</b> appear as soon as each recording is analysed: one card for each player against the file, and
+        one for the two players against each other.</li>
+  </ol>
+  <ul class="plain">
+    <li><b>Record again</b> replaces a player's recording, for example after you change a setting in Roon.</li>
+    <li><b>⋯</b> on a test renames its players or deletes it.</li>
+  </ul>
+
+  <h2>Where a recording stops</h2>
+  <p>SQ-tool recognises the song in what the player sends, so it stops at the song's last sample even when the player
+     goes straight on to the next track in its queue.</p>
+  <ul class="plain">
+    <li>From a <b>bit-perfect</b> player, SQ-tool follows the song sample by sample, so a dropout, a pause, a repeat
+        or a seek moves the end with it.</li>
+    <li>From a player that <b>isn't bit-perfect</b> (volume, DSP, another sample rate), SQ-tool lines the song up by
+        its sound, then finds the song's last notes to place the end, after any dropout. If they can't be found
+        (crossfaded into the next track, say), the recording ends a quarter of a second after where the song should
+        end.</li>
+    <li>It also stops when the player closes the output, or after 5 seconds of digital silence. The silence time can
+        be changed in Settings (0 turns it off); if the song itself has a longer silent passage, SQ-tool waits
+        longer.</li>
+  </ul>
+
+  <h2 id="usb">Recording a USB DAC itself</h2>
+  <p>With a USB DAC, SQ-tool can also record the USB packets on their way to the DAC (Linux's <code>usbmon</code>),
+     instead of the Loopback card. Load usbmon on the server first:</p>
+<div class="codebox"><button class="copy-btn" data-copy data-copied="Copied">Copy</button><pre>sudo modprobe usbmon</pre></div>
+  <p>Then choose your DAC in <b>Settings → Record from</b>. The players then play to the DAC as usual. To load usbmon at
+     every boot: <code>echo usbmon | sudo tee /etc/modules-load.d/usbmon.conf</code>.</p>
+
+  <nav class="pager"><a class="back" href="index.html">← Back to contents</a><a class="pill" href="results.html">Next: Reading the results →</a></nav>
+</main>
+
+<footer>
+  <p>SQ-tool · MIT · © 2026 Music Duck ·
+     <a href="https://github.com/meltface-80/SQ-tool">Source on GitHub</a><br>
+     Roon is a trademark of Roon Labs LLC. This is an independent project, not affiliated with Roon Labs or Lyrion.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
